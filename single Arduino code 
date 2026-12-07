@@ -1,0 +1,84 @@
+
+int btnM = 2;
+int btnL = 3;
+int btnR = 4;
+int btnS = 5;
+
+int A = 13;
+int B = 12;
+int C = 11;
+int D = 10;
+
+// Remember previous button states
+int oldM = HIGH;
+int oldL = HIGH;
+int oldR = HIGH;
+int oldS = HIGH;
+
+void setup() {
+  pinMode(btnM, INPUT_PULLUP);
+  pinMode(btnL, INPUT_PULLUP);
+  pinMode(btnR, INPUT_PULLUP);
+  pinMode(btnS, INPUT_PULLUP);
+
+  pinMode(A, OUTPUT);
+  pinMode(B, OUTPUT);
+  pinMode(C, OUTPUT);
+  pinMode(D, OUTPUT);
+
+  // Initially all LEDs OFF
+  digitalWrite(A, LOW);
+  digitalWrite(B, LOW);
+  digitalWrite(C, LOW);
+  digitalWrite(D, LOW);
+}
+
+void loop() {
+
+  int M = digitalRead(btnM);
+  int L = digitalRead(btnL);
+  int R = digitalRead(btnR);
+  int S = digitalRead(btnS);
+
+  // M button: All LEDs ON
+  if (oldM == HIGH && M == LOW) {
+    digitalWrite(A, HIGH);
+    digitalWrite(B, HIGH);
+    digitalWrite(C, HIGH);
+    digitalWrite(D, HIGH);
+    delay(50);
+  }
+
+  // L button: B and D ON
+  else if (oldL == HIGH && L == LOW) {
+    digitalWrite(A, LOW);
+    digitalWrite(B, HIGH);
+    digitalWrite(C, LOW);
+    digitalWrite(D, HIGH);
+    delay(50);
+  }
+
+  // R button: A and C ON
+  else if (oldR == HIGH && R == LOW) {
+    digitalWrite(A, HIGH);
+    digitalWrite(B, LOW);
+    digitalWrite(C, HIGH);
+    digitalWrite(D, LOW);
+    delay(50);
+  }
+
+  // S button: All LEDs OFF
+  else if (oldS == HIGH && S == LOW) {
+    digitalWrite(A, LOW);
+    digitalWrite(B, LOW);
+    digitalWrite(C, LOW);
+    digitalWrite(D, LOW);
+    delay(50);
+  }
+
+  // Save current button states
+  oldM = M;
+  oldL = L;
+  oldR = R;
+  oldS = S;
+}
