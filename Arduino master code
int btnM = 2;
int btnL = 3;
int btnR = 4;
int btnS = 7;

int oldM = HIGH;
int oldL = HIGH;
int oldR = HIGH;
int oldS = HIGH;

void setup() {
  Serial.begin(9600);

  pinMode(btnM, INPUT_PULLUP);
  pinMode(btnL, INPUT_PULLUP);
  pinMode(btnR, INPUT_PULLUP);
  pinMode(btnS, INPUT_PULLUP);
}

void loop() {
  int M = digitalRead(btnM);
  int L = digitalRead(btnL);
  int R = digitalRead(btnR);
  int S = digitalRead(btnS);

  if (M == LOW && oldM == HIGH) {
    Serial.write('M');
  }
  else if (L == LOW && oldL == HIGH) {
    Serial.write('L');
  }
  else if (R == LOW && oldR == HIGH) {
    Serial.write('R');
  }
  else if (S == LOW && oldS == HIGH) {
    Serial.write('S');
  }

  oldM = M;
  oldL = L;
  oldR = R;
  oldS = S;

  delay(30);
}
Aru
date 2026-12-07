@@ -1,0 +1,46 @@
+
+int btnM = 2;
+int btnL = 3;
+int btnR = 4;
+int btnS = 5;
+
+int oldM = HIGH;
+int oldL = HIGH;
+int oldR = HIGH;
+int oldS = HIGH;
+
+void setup() {
+  Serial.begin(9600);
+
+  pinMode(btnM, INPUT_PULLUP);
+  pinMode(btnL, INPUT_PULLUP);
+  pinMode(btnR, INPUT_PULLUP);
+  pinMode(btnS, INPUT_PULLUP);
+}
+
+void loop() {
+  int M = digitalRead(btnM);
+  int L = digitalRead(btnL);
+  int R = digitalRead(btnR);
+  int S = digitalRead(btnS);
+
+  if (M == LOW && oldM == HIGH) {
+    Serial.write('M');
+  }
+  else if (L == LOW && oldL == HIGH) {
+    Serial.write('L');
+  }
+  else if (R == LOW && oldR == HIGH) {
+    Serial.write('R');
+  }
+  else if (S == LOW && oldS == HIGH) {
+    Serial.write('S');
+  }
+
+  oldM = M;
+  oldL = L;
+  oldR = R;
+  oldS = S;
+
+  delay(50);
+}
